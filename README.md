@@ -70,9 +70,29 @@ O projeto tem finalidade educacional e integra meu portfólio de desenvolvimento
 - Organização de código
 - Versionamento de projetos
 
+
 ## 📸 Demonstração
 
-Capturas de tela e vídeo demonstrativo serão adicionados em breve.
+### Menu inicial
+
+![Menu inicial](screenshots/menu-inicial.png)
+
+### Gameplay
+
+| Gameplay 01 | Gameplay 02 |
+|---|---|
+| ![Gameplay 01](screenshots/gameplay-01.png) | ![Gameplay 02](screenshots/gameplay-02.png) |
+
+### Interfaces do jogo
+
+| Menu de pausa | Game Over |
+|---|---|
+| ![Pause](screenshots/pause.png) | ![Game Over](screenshots/game-over.png) |
+
+| Finalização | Créditos |
+|---|---|
+| ![The End](screenshots/the-end.png) | ![Credits](screenshots/credits.png) |
+
 
 ## ⚠️ Aviso legal
 
