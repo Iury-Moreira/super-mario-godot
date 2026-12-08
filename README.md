@@ -94,6 +94,12 @@ O projeto tem finalidade educacional e integra meu portfólio de desenvolvimento
 |---|---|
 | ![The End](screenshots/the-end.png) | ![Credits](screenshots/credits.png) |
 
+## 🎬 Vídeo demonstrativo
+
+Confira a demonstração do jogo desenvolvido na Godot 4.2, incluindo gameplay, tela de abertura, Game Over, finalização e créditos.
+
+[▶️ Assistir à demonstração](./Demonstracao_Godot_4.2.mp4)
+
 
 ## ⚠️ Aviso legal
 
