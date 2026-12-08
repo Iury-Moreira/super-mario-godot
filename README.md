@@ -1,6 +1,7 @@
 
 # 🍄 Super Mario — Godot Edition
 
+![2D Platformer - Godot Edition](screenshots/cover.png)
 ![Godot](https://img.shields.io/badge/Godot-4.2-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/Language-GDScript-2563EB?style=for-the-badge)
 ![Game](https://img.shields.io/badge/Game-2D_Platformer-E52521?style=for-the-badge)
