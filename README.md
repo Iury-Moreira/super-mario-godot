@@ -37,13 +37,28 @@ O projeto tem finalidade educacional e integra meu portfólio de desenvolvimento
 | Física 2D | Movimentação e colisões |
 | Git e GitHub | Versionamento de código |
 
+
+## ⚠️ Requisitos e compatibilidade
+
+> [!IMPORTANT]
+> Este projeto foi desenvolvido e testado na Godot Engine 4.2.
+> Utilize especificamente essa versão para evitar problemas
+> de compatibilidade com scripts, cenas e recursos do jogo.
+
+- **Engine:** Godot Engine 4.2 (Standard)
+- **Linguagem:** GDScript
+
+[⬇️ Baixar Godot Engine 4.2](https://godotengine.org/download/archive/4.2-stable/)
+
 ## 🚀 Como executar
 
-1. Instale a Godot Engine 4.2.
+1. Baixe a Godot Engine 4.2.
 2. Clone ou baixe este repositório.
-3. Abra a Godot Engine.
-4. Importe o arquivo `project.godot`.
-5. Pressione F5 para executar o jogo.
+3. Abra a Godot Engine 4.2.
+4. Clique em Importar.
+5. Selecione o arquivo `project.godot`.
+6. Aguarde a importação dos recursos.
+7. Pressione F5 para iniciar o jogo.
 
 ## 🧠 Competências desenvolvidas
 
