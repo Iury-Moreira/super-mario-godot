@@ -1,0 +1,122 @@
+[gd_scene load_steps=13 format=3 uid="uid://bkd0t21yc2wd6"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_ng8n7"]
+[ext_resource type="Texture2D" uid="uid://1v7s1mrsjc28" path="res://Assets/mario.png" id="2_yl7rp"]
+[ext_resource type="AudioStream" uid="uid://dsggxu1nif2ak" path="res://Sounds/jump_sfx.wav" id="3_usqla"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqtxe"]
+atlas = ExtResource("2_yl7rp")
+region = Rect2(234, 35, 39, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jxbp"]
+atlas = ExtResource("2_yl7rp")
+region = Rect2(234, 0, 39, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uem8"]
+atlas = ExtResource("2_yl7rp")
+region = Rect2(195, 34, 39, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb5lq"]
+atlas = ExtResource("2_yl7rp")
+region = Rect2(195, 0, 39, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coquk"]
+atlas = ExtResource("2_yl7rp")
+region = Rect2(312, 0, 39, 23)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p4iu1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqtxe")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jxbp")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uem8")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb5lq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coquk")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kka4"]
+size = Vector2(14, 13.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oli2p"]
+size = Vector2(17, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saf32"]
+size = Vector2(17, 5)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+position = Vector2(301, 145)
+collision_mask = 94
+script = ExtResource("1_ng8n7")
+
+[node name="camera" type="Camera2D" parent="."]
+enabled = false
+limit_left = 0
+limit_bottom = 380
+limit_smoothed = true
+editor_draw_limits = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, 8)
+scale = Vector2(1, 1.01429)
+sprite_frames = SubResource("SpriteFrames_p4iu1")
+animation = &"fall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 7.75)
+shape = SubResource("RectangleShape2D_2kka4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="hurtbox"]
+position = Vector2(0.5, 8)
+shape = SubResource("RectangleShape2D_oli2p")
+debug_color = Color(0.995402, 0, 0.205865, 0.42)
+
+[node name="remote" type="RemoteTransform2D" parent="."]
+
+[node name="head_colision" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 64
+
+[node name="head_colision" type="CollisionShape2D" parent="head_colision"]
+position = Vector2(0.5, -3)
+shape = SubResource("RectangleShape2D_saf32")
+
+[node name="jump_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_usqla")
+volume_db = -1.077
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="body_entered" from="head_colision" to="." method="_on_head_colision_body_entered"]

@@ -1,0 +1,89 @@
+[gd_scene load_steps=13 format=3 uid="uid://di3rwwq2ju2wc"]
+
+[ext_resource type="Script" path="res://goal.gd" id="1_xnyb4"]
+[ext_resource type="Texture2D" uid="uid://c2kq70luukyli" path="res://Assets/assets/Items/Checkpoints/End/End (Pressed) (64x64).png" id="2_kk2b0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f578f"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_641lr"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijmia"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev3xv"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brydn"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd4cv"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ffb0"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwa5g"]
+atlas = ExtResource("2_kk2b0")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1ogg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f578f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_641lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijmia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ev3xv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brydn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd4cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ffb0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwa5g")
+}],
+"loop": true,
+"name": &"pressed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdym8"]
+size = Vector2(34, 27.5)
+
+[node name="goal" type="Area2D"]
+collision_layer = 8
+script = ExtResource("1_xnyb4")
+
+[node name="anim" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -20)
+scale = Vector2(0.68457, 0.601563)
+sprite_frames = SubResource("SpriteFrames_u1ogg")
+animation = &"pressed"
+autoplay = "pressed"
+frame_progress = 0.885562
+
+[node name="collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14.25)
+shape = SubResource("RectangleShape2D_hdym8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

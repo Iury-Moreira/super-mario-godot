@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://bl4xc5fhejksl"]
+
+[ext_resource type="PackedScene" uid="uid://dpbyx4cx7cc62" path="res://coin.tscn" id="1_l1e1t"]
+[ext_resource type="Script" path="res://coin_rigid.gd" id="1_xmg0l"]
+[ext_resource type="AudioStream" uid="uid://c1chja6pisvoh" path="res://Sounds/smw2_coin.wav" id="3_4n0h6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pga4r"]
+radius = 8.0
+height = 16.0
+
+[node name="coin_rigid" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 8
+lock_rotation = true
+script = ExtResource("1_xmg0l")
+
+[node name="Coin" parent="." instance=ExtResource("1_l1e1t")]
+
+[node name="coin_collects" type="AudioStreamPlayer" parent="Coin"]
+stream = ExtResource("3_4n0h6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pga4r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

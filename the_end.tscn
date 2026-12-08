@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://b53jwnluxwx8n"]
+
+[ext_resource type="PackedScene" uid="uid://be484nlffc2ry" path="res://title_screen.tscn" id="1_32jp5"]
+[ext_resource type="Script" path="res://the_end.gd" id="2_84y8a"]
+[ext_resource type="Texture2D" uid="uid://b0gbla1opx1v" path="res://Assets/Game Over/end game.png" id="2_t0dsy"]
+[ext_resource type="AudioStream" uid="uid://gls5d43yxb8b" path="res://Sounds/smw_bonus_game_end.wav" id="4_p50vp"]
+
+[node name="TitleScreen" instance=ExtResource("1_32jp5")]
+script = ExtResource("2_84y8a")
+
+[node name="ColorRect" type="ColorRect" parent="." index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="bg" parent="." index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -76.0
+offset_right = 0.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t0dsy")
+
+[node name="MarginContainer" parent="." index="2"]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_right = 62.5
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" parent="MarginContainer" index="0"]
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="start_btn" parent="MarginContainer/HBoxContainer/VBoxContainer" index="0"]
+theme_override_font_sizes/font_size = 24
+text = "MENU"
+
+[node name="credits_btn" parent="MarginContainer/HBoxContainer/VBoxContainer" index="2"]
+visible = false
+
+[node name="quit_btn" parent="MarginContainer/HBoxContainer/VBoxContainer" index="4"]
+theme_override_font_sizes/font_size = 24
+
+[node name="title" parent="." index="3"]
+stream = ExtResource("4_p50vp")

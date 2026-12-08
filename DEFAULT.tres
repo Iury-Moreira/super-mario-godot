@@ -1,0 +1,39 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://cjipbotw67874"]
+
+[ext_resource type="FontFile" uid="uid://doimspxm733jp" path="res://Assets/RevMiniPixel.ttf" id="1_hg6lb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xx80k"]
+bg_color = Color(0.815907, 0.540015, 0.0229141, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktokm"]
+bg_color = Color(0.588622, 0.343894, 0.123133, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.464692, 0.266294, 0.0865806, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 3.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioplv"]
+bg_color = Color(1, 0.623529, 0.223529, 1)
+border_color = Color(0.416754, 5.71553e-07, 1.44392e-07, 1)
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/fonts/font = ExtResource("1_hg6lb")
+Button/styles/focus = null
+Button/styles/hover = SubResource("StyleBoxFlat_xx80k")
+Button/styles/normal = SubResource("StyleBoxFlat_ktokm")
+Button/styles/pressed = SubResource("StyleBoxFlat_ioplv")

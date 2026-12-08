@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjclcrf0gw5ec"]
+
+[ext_resource type="Texture2D" uid="uid://dwkyoyk1tho2c" path="res://Assets/SNES - Super Mario World - Yoshis Island 2.png" id="1_0ovub"]
+[ext_resource type="Script" path="res://break_box.gd" id="1_lliwr"]
+[ext_resource type="AudioStream" uid="uid://c1chja6pisvoh" path="res://Sounds/smw2_coin.wav" id="3_veuus"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s46dk"]
+size = Vector2(14, 14)
+
+[sub_resource type="Animation" id="Animation_usxvr"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_m603a"]
+resource_name = "hit"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bsufn"]
+_data = {
+"RESET": SubResource("Animation_usxvr"),
+"hit": SubResource("Animation_m603a")
+}
+
+[node name="break-box" type="CharacterBody2D"]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("1_lliwr")
+
+[node name="texture" type="Sprite2D" parent="."]
+texture = ExtResource("1_0ovub")
+region_enabled = true
+region_rect = Rect2(2847.74, 335.808, 16.4873, 16.6133)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_s46dk")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bsufn")
+}
+
+[node name="spawn_coin" type="Marker2D" parent="."]
+position = Vector2(0, -9)
+
+[node name="break_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_veuus")

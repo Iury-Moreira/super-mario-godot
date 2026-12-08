@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://dkdkea70xkd2v"]
+
+[ext_resource type="Script" path="res://coin_maior.gd" id="1_1ucof"]
+[ext_resource type="Texture2D" uid="uid://dfao33q07ffsf" path="res://Assets/SMW_Final_DragonCoin.png" id="1_q8vlk"]
+[ext_resource type="AudioStream" uid="uid://c1chja6pisvoh" path="res://Sounds/smw2_coin.wav" id="3_dukvh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwtre"]
+atlas = ExtResource("1_q8vlk")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bjwc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwtre")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d4jhd"]
+radius = 7.0
+height = 24.0
+
+[node name="CoinMaior" type="Node2D" groups=["coins"]]
+script = ExtResource("1_1ucof")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_5bjwc")
+animation = &"spin"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_d4jhd")
+
+[node name="coin_collect" type="AudioStreamPlayer" parent="Area2D"]
+stream = ExtResource("3_dukvh")
+volume_db = -3.0

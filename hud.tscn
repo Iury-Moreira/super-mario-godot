@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7csbpcvjr4fd"]
+
+[ext_resource type="Script" path="res://hud.gd" id="1_8eyhx"]
+[ext_resource type="Texture2D" uid="uid://cc6lsrmy5sxj" path="res://Assets/Mini FX, Items & UI/Mini UI/Timer_Coin_Numbers_Drop-shadowed (8 x 8).png" id="2_y1lm8"]
+
+[node name="hud" type="CanvasLayer"]
+script = ExtResource("1_8eyhx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 17.0
+offset_bottom = 16.0
+texture = ExtResource("2_y1lm8")
+
+[node name="coin_label" type="Label" parent="."]
+offset_left = 23.0
+offset_top = -4.0
+offset_right = 51.0
+offset_bottom = 19.0
+theme_override_font_sizes/font_size = 17
+text = "X  0"
+
+[node name="mario_label" type="Label" parent="."]
+offset_left = 182.0
+offset_top = -2.0
+offset_right = 236.0
+offset_bottom = 21.0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.952941, 0, 0, 1)
+text = "MARIO"
+horizontal_alignment = 1
+vertical_alignment = 1

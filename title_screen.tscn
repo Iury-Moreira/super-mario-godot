@@ -1,0 +1,82 @@
+[gd_scene load_steps=7 format=3 uid="uid://be484nlffc2ry"]
+
+[ext_resource type="Script" path="res://title_screen.gd" id="1_goa0p"]
+[ext_resource type="Texture2D" uid="uid://dihh7xevxfpos" path="res://Maps/titlescreen 3.0.png" id="1_rjqtn"]
+[ext_resource type="Texture2D" uid="uid://bn7cm6x6dsy12" path="res://Maps/mario-screen.png" id="3_cep8n"]
+[ext_resource type="Theme" uid="uid://cjipbotw67874" path="res://DEFAULT.tres" id="3_nh6jd"]
+[ext_resource type="AudioStream" uid="uid://gxxma1du4ga2" path="res://Sounds/02 Title.mp3" id="5_sqld7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bm8ku"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_goa0p")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 800.0
+offset_bottom = 600.0
+texture = ExtResource("1_rjqtn")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 340
+theme_override_constants/margin_right = 350
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="start_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("3_nh6jd")
+text = "START"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bm8ku")
+
+[node name="credits_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_nh6jd")
+text = "CREDITS"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bm8ku")
+
+[node name="quit_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_nh6jd")
+text = "QUIT GAME"
+
+[node name="mario" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_cep8n")
+expand_mode = 2
+
+[node name="title" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_sqld7")
+volume_db = -4.86
+autoplay = true
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/start_btn" to="." method="_on_start_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/credits_btn" to="." method="_on_credits_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/quit_btn" to="." method="_on_quit_btn_pressed"]
